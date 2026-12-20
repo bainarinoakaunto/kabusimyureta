@@ -2,5 +2,6 @@
 <Error>
   <Code>AccessDenied</Code>
   <Message>このページは利用できません。</Message>
+  <Notice>今後は、以下のリンク先の株シミュレーターをご利用ください。</Notice>
   <Life>https://bainarinoakaunto.github.io/Stock-Simulator-LIFE/</Life>
 </Error>
