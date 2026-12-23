@@ -4,8 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>株シミュレーター26.1</title>
-<meta http-equiv="refresh" content="0;url=./index.xml">
-<script>location.replace("./index.xml");</script>
+<script>
+window.addEventListener('bainari-maintenance-status', function (event) {
+  var detail = event && event.detail ? event.detail : {};
+  if (detail.key === 'kabu' && detail.status !== 'メンテナンス中') {
+    location.replace('./index.xml');
+  }
+});
+</script>
+<script src="./maintenance.js?v=20261223-1" data-service-key="kabu"></script>
 </head>
 <body>
 <p>ページを移動しています。</p>
