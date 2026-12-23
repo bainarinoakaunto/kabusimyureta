@@ -19,6 +19,14 @@
     return;
   }
 
+  function notifyStatus(status) {
+    try {
+      window.dispatchEvent(new CustomEvent('bainari-maintenance-status', {
+        detail: { key: TARGET_KEY, status: status }
+      }));
+    } catch (e) {}
+  }
+
   function showMaintenance() {
     if (maintenanceOverlay || !document.body) return;
 
@@ -125,10 +133,12 @@
 
       if (!service) {
         console.warn('[BAINARI maintenance] 対象サービスが見つかりません: ' + TARGET_KEY);
+        notifyStatus('unknown');
         return;
       }
 
       var status = String(service.status || '').trim();
+      notifyStatus(status);
       if (status === 'メンテナンス中') {
         showMaintenance();
       } else if (status === '稼働中') {
@@ -136,6 +146,7 @@
       }
       // その他の状態・取得エラーでは、現在の表示を変更しません。
     } catch (error) {
+      notifyStatus('unknown');
       console.warn('[BAINARI maintenance] 稼働状況を確認できませんでした。', error);
     } finally {
       checking = false;
